@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+<style>
+  :root { --maroon:#7a1f2b; --gold:#b8913a; --cream:#fbf6ee; --ink:#3a2a2a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: var(--cream); color: var(--ink); text-align:center; min-height:100vh; padding: 10px; }
+  .card { max-width: 640px; margin: 30px auto; padding: 40px 24px; border: 2px solid var(--gold); border-radius: 12px; background:#fff; }
+  .blessing { letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-size: 14px; }
+  .names { font-size: 42px; color: var(--maroon); margin: 18px 0 8px; line-height: 1.3; }
+  .amp { color: var(--gold); font-size: 28px; }
+  .date { font-size: 22px; margin: 16px 0; }
+  .detail { font-size: 17px; line-height: 1.6; margin: 6px 0; }
+  .countdown { display:flex; justify-content:center; gap:14px; margin:26px 0; flex-wrap:wrap; }
+  .countdown div { background: var(--maroon); color:#fff; padding:12px 14px; border-radius:8px; min-width:70px; }
+  .countdown span { display:block; font-size:26px; font-weight:bold; }
+  .countdown small { font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+  .btn { display:inline-block; margin:8px 6px; padding:12px 22px; background: var(--gold); color:#fff; text-decoration:none; border-radius:30px; font-size:15px; }
+  .btn.outline { background:none; color: var(--maroon); border:1px solid var(--maroon); }
+  .message { font-style: italic; margin-top: 24px; color:#6b5a5a; }
+  .footer { font-size: 13px; color:#999; margin: 20px 0 0; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <p class="blessing" id="blessing"></p>
+  <h1 class="names"><span id="groom"></span> <span class="amp">&amp;</span> <span id="bride"></span></h1>
+  <p class="date" id="date"></p>
+  <p class="detail" id="time"></p>
+  <p class="detail" id="venue"></p>
+  <p class="detail" id="address"></p>
+
+  <div class="countdown">
+    <div><span id="d">--</span><small>Days</small></div>
+    <div><span id="h">--</span><small>Hours</small></div>
+    <div><span id="m">--</span><small>Minutes</small></div>
+    <div><span id="s">--</span><small>Seconds</small></div>
+  </div>
+
+  <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">View Location</a>
+  <a class="btn outline" id="rsvpLink" href="#" target="_blank" rel="noopener">RSVP</a>
+
+  <p class="message" id="message"></p>
+  <p class="footer">With love, <span id="hosts"></span></p>
+</div>
+
+<script>
+/* ====== EDIT ONLY THIS SECTION ====== */
+const CONFIG = {
+  blessing: "Together with their families",
+  groom: "Groom Name",
+  bride: "Bride Name",
+  // Format: YYYY-MM-DDTHH:MM (24-hour clock, local time) - used for the countdown
+  weddingDateTime: "2027-01-15T10:00",
+  dateText: "Friday, 15 January 2027",
+  timeText: "10:00 AM onwards",
+  venue: "Venue Name",
+  address: "Full address, City, State",
+  mapUrl: "https://maps.google.com/?q=Venue+Name+City",
+  rsvpUrl: "https://wa.me/919999999999?text=I%20will%20attend",
+  message: "Your presence will make our day complete.",
+  hosts: "Groom's and Bride's families"
+};
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+$('blessing').textContent = CONFIG.blessing;
+$('groom').textContent = CONFIG.groom;
+$('bride').textContent = CONFIG.bride;
+$('date').textContent = CONFIG.dateText;
+$('time').textContent = CONFIG.timeText;
+$('venue').textContent = CONFIG.venue;
+$('address').textContent = CONFIG.address;
+$('mapLink').href = CONFIG.mapUrl;
+$('rsvpLink').href = CONFIG.rsvpUrl;
+$('message').textContent = CONFIG.message;
+$('hosts').textContent = CONFIG.hosts;
+
+const target = new Date(CONFIG.weddingDateTime).getTime();
+
+function tick() {
+  const diff = target - Date.now();
+  if (diff <= 0) {
+    document.querySelector('.countdown').innerHTML = '<p class="detail">Today is the big day! 🎉</p>';
+    return;
+  }
+  $('d').textContent = Math.floor(diff / 86400000);
+  $('h').textContent = Math.floor((diff % 86400000) / 3600000);
+  $('m').textContent = Math.floor((diff % 3600000) / 60000);
+  $('s').textContent = Math.floor((diff % 60000) / 1000);
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
